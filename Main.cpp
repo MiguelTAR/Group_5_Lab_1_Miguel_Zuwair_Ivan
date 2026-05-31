@@ -8,6 +8,36 @@
 #define ARRAY_LENGTH 5
 using namespace std;
 
+// ** Question-3 **
+
+struct location {
+	double latidude, longitude;
+};
+
+//Swap function using reference parameters(POINTERS)
+void swap(location* a, location* b) {
+	location temp = *a; //Pointer swap function
+	*a = *b;       //assign the value of b to a
+	*b = temp; //assign the value of temp to b
+}
+
+//Question 4
+//Function mutiply(int, int, int) with default value for the third parameter.
+int mutiply(int a, int b, int c = 1) {
+	return a * b * c;
+}
+
+//Function mutiply(double, double) that multiplies two double numbers and returns the result as a double.
+double mutiply(double a, double b) {
+	return a * b;
+}
+// b.Can you add another third function that has the same name and has two arguments : multiply(int, int)
+// and call it as follows multiply(2, 3) ? Why or why not? Add your answer as a comment in your code. (1 pt.).
+// No, the reason is that the multiply(int, int) function already has the default value for the third parameter. 
+// This would create an ambiguous call, so when the compiler gives an error, it does not know what to do; therefore, multiply(int, int) cannot be added
+// 
+// .......
+// .......
 
 
 int main() {
@@ -77,19 +107,8 @@ int main() {
 	} 
 	// ** Question-4 **
 
-	//Function mutiply(int, int, int) with default value for the third parameter.
-	int mutiply(int a, int b, int c = 1) {
-		return a * b * c;
-	}
 
-	//Function mutiply(double, double) that multiplies two double numbers and returns the result as a double.
-	double mutiply(double a, double b) {
-		return a * b;
-	}
-
-
-
-	main() {
+	
 		cout << "\nQuestion-4: \n";
 
 		cout << "The product of 4 * 15 * 7 is " << multiply(4, 15, 7) << endl;
@@ -97,17 +116,8 @@ int main() {
 		cout << "The product of 0.5 * 4.5  is " << multiply(0.5, 4.5) << endl;
 
 		return 0;
-	}
 
 
 
-
-	// b.Can you add another third function that has the same name and has two arguments : multiply(int, int)
-	// and call it as follows multiply(2, 3) ? Why or why not? Add your answer as a comment in your code. (1 pt.).
-	// No, the reason is that the multiply(int, int) function already has the default value for the third parameter. 
-	// This would create an ambiguous call, so when the compiler gives an error, it does not know what to do; therefore, multiply(int, int) cannot be added
-	// 
-	// .......
-	// .......
 	return 0;
 }
