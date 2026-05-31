@@ -2,7 +2,7 @@
 //Group 5
 //Zuwair
 //Ivan 
-//Mi
+//Miguel
 
 #include <iostream>
 #define ARRAY_LENGTH 5
@@ -42,35 +42,50 @@ int main() {
 
 	// ** Question-3 **
 
-	cout << "\nQuestion-3:" << endl;
+	struct location {
+		double latidude, longitude;
+	};
 
-	Location location1;
-	location1.latitude = 25;
-	location1.longitude = 40;
+	//Swap function using reference parameters(POINTERS)
+	void swap(location* a, location* b) {
+		location temp = *a; //Pointer swap function
+		*a = *b;       //assign the value of b to a
+		*b = temp; //assign the value of temp to b
+	}
 
-	Location location2;
-	location2.latitude = 50;
-	location2.longitude = 80;
 
-	cout << "Before using the pointer swap function: location1   =    " << "(" << location1.latitude << "," << location1.longitude << ")" << " and location2 = " << "(" << location2.latitude << "," << location2.longitude << ")" <<endl;
-	swap(&location1, &location2);
-	cout << "After using the pointer swap function: location1    =    " << "(" << location1.latitude << "," << location1.longitude << ")" << " and location2 = " << "(" << location2.latitude << "," << location2.longitude << ")" << endl;
+	int main() {
+		cout << "\nQuestion-3:" << endl;
 
-	cout << "Before using the reference swap function: location1 =    " << "(" << location1.latitude << "," << location1.longitude << ")" << " and location2 = " << "(" << location2.latitude << "," << location2.longitude << ")" << endl;
-	swap(location1, location2);
-	cout << "After using the reference swap function: location1  =    " << "(" << location1.latitude << "," << location1.longitude << ")" << " and location2 = " << "(" << location2.latitude << "," << location2.longitude << ")" << endl;
+		Location location1;
+		location1.latitude = 25;
+		location1.longitude = 40;
 
+		Location location2;
+		location2.latitude = 50;
+		location2.longitude = 80;
+
+		cout << "Before using the pointer swap function: location1   =    " << "(" << location1.latitude << "," << location1.longitude << ")" << " and location2 = " << "(" << location2.latitude << "," << location2.longitude << ")" << endl;
+		swap(&location1, &location2);
+		cout << "After using the pointer swap function: location1    =    " << "(" << location1.latitude << "," << location1.longitude << ")" << " and location2 = " << "(" << location2.latitude << "," << location2.longitude << ")" << endl;
+
+		cout << "Before using the reference swap function: location1 =    " << "(" << location1.latitude << "," << location1.longitude << ")" << " and location2 = " << "(" << location2.latitude << "," << location2.longitude << ")" << endl;
+		swap(location1, location2);
+		cout << "After using the reference swap function: location1  =    " << "(" << location1.latitude << "," << location1.longitude << ")" << " and location2 = " << "(" << location2.latitude << "," << location2.longitude << ")" << endl;
+
+		return 0;
+	} 
 	// ** Question-4 **
 
+	//Function mutiply(int, int, int) with default value for the third parameter.
 	int mutiply(int a, int b, int c = 1) {
 		return a * b * c;
 	}
 
+	//Function mutiply(double, double) that multiplies two double numbers and returns the result as a double.
 	double mutiply(double a, double b) {
 		return a * b;
 	}
-
-
 
 
 
